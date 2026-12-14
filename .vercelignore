@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.local
+.env*.local
+.aistudio/
+*.log
+.DS_Store
+security_spec.md
+DRAFT_firestore.rules

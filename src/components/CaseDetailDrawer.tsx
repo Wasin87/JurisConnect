@@ -251,8 +251,8 @@ export const CaseDetailDrawer: React.FC<CaseDetailDrawerProps> = ({
     e.target.value = '';
     if (!file) return;
 
-    if (file.size > 7 * 1024 * 1024) {
-      setFeedback(t(lang, 'Document must be under 7 MB.', 'ফাইলের আকার ৭ মেগাবাইটের কম হতে হবে।'));
+    if (file.size > 3 * 1024 * 1024) {
+      setFeedback(t(lang, 'Document must be under 3 MB.', 'ফাইলের আকার ৩ মেগাবাইটের কম হতে হবে।'));
       return;
     }
 

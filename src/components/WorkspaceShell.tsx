@@ -200,7 +200,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
   const activeNavLabel = navItems.find((n) => n.id === activeTab)?.label || 'Workspace';
 
   return (
-    <div className="min-h-screen flex bg-[#F7FCFA] dark:bg-[#06130F] text-slate-900 dark:text-slate-100 overflow-x-hidden">
+    <div className="min-h-screen flex bg-[#F7FCFA] dark:bg-[#06130F] text-slate-900 dark:text-slate-100 overflow-x-clip">
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -211,7 +211,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
 
       {/* 256px Workspace Sidebar */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 w-64 shrink-0 bg-white dark:bg-[#0B1F19] border-r border-emerald-200/80 dark:border-emerald-900/60 flex flex-col justify-between transition-transform lg:translate-x-0 ${
+        className={`fixed lg:sticky lg:top-0 lg:h-screen inset-y-0 left-0 z-50 w-64 shrink-0 bg-white dark:bg-[#0B1F19] border-r border-emerald-200/80 dark:border-emerald-900/60 flex flex-col justify-between transition-transform lg:translate-x-0 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
@@ -291,8 +291,8 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* SaaS Breadcrumb Top Bar */}
-        <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-b border-emerald-200/80 dark:border-emerald-900/60 px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+        {/* SaaS Breadcrumb Sticky Top Bar */}
+        <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-b border-emerald-200/80 dark:border-emerald-900/60 shadow-[0_1px_12px_rgba(4,36,26,0.05)] px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <button
               type="button"
@@ -350,7 +350,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
 
         <main className="p-3.5 sm:p-6 pb-[80px] lg:pb-6 max-w-[1280px] w-full mx-auto space-y-4 sm:space-y-6">
           {/* Structural 4-Column KPI Strip */}
-          <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-emerald-100 dark:divide-emerald-900/60 shadow-xs">
+          <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 sm:divide-x divide-emerald-100 dark:divide-emerald-900/60 shadow-[0_1px_3px_rgba(4,36,26,0.04)]">
             <div className="p-3.5 sm:p-5">
               <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">{t(lang, 'Synced Cases', 'সক্রিয় মামলা')}</div>
               <div className="font-mono-tabular text-xl sm:text-2xl font-semibold text-slate-900 dark:text-white mt-0.5 sm:mt-1">
@@ -460,7 +460,7 @@ export const WorkspaceShell: React.FC<WorkspaceShellProps> = ({
               </div>
 
               {/* High-Density Data Table + Mobile Compact Cards */}
-              <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 overflow-hidden shadow-xs">
+              <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 overflow-hidden shadow-[0_1px_3px_rgba(4,36,26,0.04)]">
                 {loadingData ? (
                   <div className="p-6 space-y-3">
                     {[1, 2, 3].map((n) => (

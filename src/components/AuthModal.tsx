@@ -500,8 +500,8 @@ const AuthFormCard: React.FC<AuthCardProps> = ({
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-emerald-100 dark:border-emerald-900/60" />
           </div>
-          <div className="relative flex justify-center text-[11px] uppercase tracking-wider">
-            <span className="px-2.5 bg-white dark:bg-[#0D1B16] text-slate-400">
+          <div className="relative flex justify-center text-[11px] font-medium">
+            <span className="px-2.5 bg-white dark:bg-[#0B1F19] text-slate-400">
               {t(lang, 'or continue with', 'অথবা')}
             </span>
           </div>
@@ -592,9 +592,9 @@ export const AuthPageView: React.FC<AuthPageViewProps> = ({
   }, [mode]);
 
   return (
-    <div className="min-h-screen bg-[#F7FCFA] dark:bg-[#06130F] text-slate-900 dark:text-slate-100 flex flex-col overflow-x-hidden">
-      {/* Auth Page Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-b border-emerald-200/80 dark:border-emerald-900/60">
+    <div className="min-h-screen bg-[#F7FCFA] dark:bg-[#06130F] text-slate-900 dark:text-slate-100 flex flex-col overflow-x-clip">
+      {/* Auth Page Fixed Top Navigation Bar */}
+      <header className="fixed top-0 inset-x-0 z-50 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-b border-emerald-200/80 dark:border-emerald-900/60 shadow-[0_2px_14px_rgba(4,36,26,0.05)]">
         <div className="max-w-[1280px] mx-auto px-3.5 sm:px-6 h-[58px] sm:h-[64px] flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
@@ -638,7 +638,7 @@ export const AuthPageView: React.FC<AuthPageViewProps> = ({
       </header>
 
       {/* Main Split Institutional Layout */}
-      <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-12 flex items-center">
+      <main className="flex-1 pt-[58px] sm:pt-[64px] max-w-[1160px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-12 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Institutional Context Column */}
           <div className="lg:col-span-5 space-y-6">
@@ -646,8 +646,8 @@ export const AuthPageView: React.FC<AuthPageViewProps> = ({
               <BangladeshJusticeSeal size={26} />
               <span>
                 {mode === 'signin'
-                  ? t(lang, 'AUTHORIZED ACCESS PORTAL', 'অনুমোদিত প্রবেশ পোর্টাল')
-                  : t(lang, 'NEW USER REGISTRATION', 'নতুন ব্যবহারকারী নিবন্ধন')}
+                  ? t(lang, 'Authorized Access Portal', 'অনুমোদিত প্রবেশ পোর্টাল')
+                  : t(lang, 'New User Registration', 'নতুন ব্যবহারকারী নিবন্ধন')}
               </span>
             </div>
 

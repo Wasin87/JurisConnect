@@ -153,12 +153,12 @@ export const ApplicationWizard: React.FC<ApplicationWizardProps> = ({
     if (!file) return;
 
     setDocError(null);
-    if (file.size > 7 * 1024 * 1024) {
+    if (file.size > 3 * 1024 * 1024) {
       setDocError(
         t(
           lang,
-          'File exceeds 7 MB size limit. Please choose a smaller PDF or image.',
-          'ফাইলের আকার ৭ মেগাবাইটের বেশি। অনুগ্রহ করে ছোট ফাইল আপলোড করুন।'
+          'File exceeds 3 MB size limit. Please choose a smaller PDF or image.',
+          'ফাইলের আকার ৩ মেগাবাইটের বেশি। অনুগ্রহ করে ছোট ফাইল আপলোড করুন।'
         )
       );
       return;

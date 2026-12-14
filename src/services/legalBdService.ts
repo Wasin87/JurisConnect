@@ -1066,6 +1066,29 @@ export async function lookupPublicCaseStatus(caseNumber: string): Promise<CasePu
   }
 }
 
+async function parseApiJsonResponse<T>(res: Response, fallbackError: string): Promise<T> {
+  const rawText = await res.text();
+  let parsed: Record<string, unknown> | null = null;
+  if (rawText) {
+    try {
+      parsed = JSON.parse(rawText) as Record<string, unknown>;
+    } catch {
+      parsed = null;
+    }
+  }
+  if (!res.ok) {
+    if (res.status === 413) {
+      throw new Error('Uploaded document exceeds the 3 MB serverless transfer limit. Please choose a smaller scan or PDF.');
+    }
+    const serverMsg = parsed && typeof parsed.error === 'string' ? parsed.error : '';
+    throw new Error(serverMsg || rawText.slice(0, 180) || fallbackError);
+  }
+  if (!parsed) {
+    throw new Error(fallbackError);
+  }
+  return parsed as T;
+}
+
 export async function analyzeCaseWithAI(params: {
   title: string;
   description: string;
@@ -1080,11 +1103,7 @@ export async function analyzeCaseWithAI(params: {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
   });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || 'AI analysis failed');
-  }
-  return data as AIAnalysisResult;
+  return parseApiJsonResponse<AIAnalysisResult>(res, 'AI analysis failed');
 }
 
 export async function analyzeDocumentWithAI(params: {
@@ -1098,11 +1117,7 @@ export async function analyzeDocumentWithAI(params: {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
   });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || 'Document analysis failed');
-  }
-  return data as DocumentAnalysisResult;
+  return parseApiJsonResponse<DocumentAnalysisResult>(res, 'Document analysis failed');
 }
 
 export async function queryBangladeshLegalRag(params: {
@@ -1115,11 +1130,7 @@ export async function queryBangladeshLegalRag(params: {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(params),
   });
-  const data = await res.json();
-  if (!res.ok) {
-    throw new Error(data.error || 'Legal RAG query failed');
-  }
-  return data as RagQueryResult;
+  return parseApiJsonResponse<RagQueryResult>(res, 'Legal RAG query failed');
 }
 
 export async function saveCaseDocumentRecord(

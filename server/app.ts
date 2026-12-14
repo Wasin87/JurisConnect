@@ -6,7 +6,7 @@ import {
   cosineSimilarity,
   scoreLexicalMatch,
   type LegalCorpusEntry,
-} from './bdLegalCorpus.ts';
+} from './bdLegalCorpus';
 
 export const app = express();
 
@@ -224,10 +224,14 @@ async function retrieveVerifiedSources(
 const apiRouter = express.Router();
 
 apiRouter.get('/health', (_req: Request, res: Response) => {
+  const geminiConfigured = Boolean(
+    process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== 'MY_GEMINI_API_KEY'
+  );
   res.json({
     status: 'ok',
     service: 'jurisconnect-api',
     platform: process.env.VERCEL ? 'vercel-serverless' : 'node-server',
+    geminiConfigured,
     corpusCount: BD_LEGAL_CORPUS.length,
     timestamp: new Date().toISOString(),
   });
@@ -712,6 +716,14 @@ apiRouter.post('/ivr/tts', async (req: Request, res: Response) => {
 
 // Dual mounting: both /api/... and /... work identically
 app.use('/api', apiRouter);
+app.use('/api', (_req: Request, res: Response) => {
+  res.status(404).json({ error: 'API endpoint not found.' });
+});
 app.use('/', apiRouter);
+
+app.use((err: unknown, _req: Request, res: Response, _next: express.NextFunction) => {
+  const message = err instanceof Error ? err.message : 'Unexpected server error';
+  res.status(500).json({ error: message });
+});
 
 export default app;

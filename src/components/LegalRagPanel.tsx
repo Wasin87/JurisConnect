@@ -75,12 +75,12 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
   return (
     <div className="space-y-6">
       {/* Header & Search Console */}
-      <div className="p-4 sm:p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-4 sm:space-y-5 shadow-xs">
+      <div className="p-4 sm:p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-4 sm:space-y-5 shadow-[0_1px_3px_rgba(4,36,26,0.04)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100 dark:border-emerald-900/60">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#059669] dark:text-[#6EE7B7]">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#059669] dark:text-[#6EE7B7]">
               <BookOpen className="w-4 h-4" />
-              <span>BANGLADESH STATUTORY RAG · GROUNDED KNOWLEDGE BASE</span>
+              <span>{t(lang, 'Bangladesh Statutory RAG · Grounded Knowledge Base', 'বাংলাদেশ যাচাইকৃত আইন ভাণ্ডার')}</span>
             </div>
             <h2 className="font-sans text-xl font-semibold text-slate-900 dark:text-white mt-1">
               {t(
@@ -118,13 +118,13 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
                   'Ask in Bangla or English about maintenance, legal aid eligibility, wages, land possession, or protection...',
                   'ভরণপোষণ, আইনি সহায়তার যোগ্যতা, বকেয়া মজুরি বা সুরক্ষা আদেশ সম্পর্কে বাংলা বা ইংরেজিতে প্রশ্ন লিখুন...'
                 )}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 dark:border-emerald-900/60 bg-slate-50 dark:bg-[#07120E] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/30 dark:bg-[#07120E] text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#10B981]"
               />
             </div>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as 'ALL' | LegalCategory)}
-              className="px-3 py-2.5 rounded-lg border border-slate-200 dark:border-emerald-900/60 bg-white dark:bg-[#07120E] text-xs text-slate-700 dark:text-slate-200"
+              className="px-3 py-2.5 rounded-lg border border-emerald-200/80 dark:border-emerald-900/60 bg-white dark:bg-[#07120E] text-xs text-slate-700 dark:text-slate-200"
             >
               <option value="ALL">{t(lang, 'All Statutory Domains', 'সকল আইনি বিষয়')}</option>
               {(Object.keys(CATEGORY_LABELS) as LegalCategory[]).map((cat) => (
@@ -171,7 +171,7 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
       {/* RAG Output */}
       {result && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-          <div className="lg:col-span-7 p-4 sm:p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-5 shadow-xs">
+          <div className="lg:col-span-7 p-4 sm:p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-5 shadow-[0_1px_3px_rgba(4,36,26,0.04)]">
             {result.insufficientEvidence && (
               <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -186,9 +186,11 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
             )}
 
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
-                <span>{t(lang, 'GROUNDED LEGAL SYNTHESIS', 'যাচাইকৃত আইনি বিশ্লেষণ')}</span>
-                <span>MODE: {result.retrievalMethod.toUpperCase()}</span>
+              <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-[#059669] dark:text-[#6EE7B7] font-semibold">
+                  {t(lang, 'Grounded Legal Synthesis', 'যাচাইকৃত আইনি বিশ্লেষণ')}
+                </span>
+                <span className="font-mono-tabular">Mode: {result.retrievalMethod}</span>
               </div>
               <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">
                 {result.answer}
@@ -219,13 +221,13 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
           </div>
 
           <div className="lg:col-span-5 space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">
+            <div className="text-xs font-semibold text-slate-600 dark:text-slate-300 px-1">
               {t(lang, 'Retrieved Statutory Sources & Excerpts', 'উদ্ধৃত সরকারি আইন ও ধারাসমূহ')}
             </div>
             {result.groundedCitations.map((cit) => (
               <div
                 key={cit.sourceId}
-                className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-2.5 shadow-xs"
+                className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-2.5 shadow-[0_1px_3px_rgba(4,36,26,0.04)]"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
