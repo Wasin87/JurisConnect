@@ -219,15 +219,17 @@ export const LandingView: React.FC<LandingViewProps> = ({
       <main id="top">
         {/* Full-Screen Editorial Hero Banner with Overlaid Typography */}
         <section className="relative w-full min-h-[calc(100vh-68px)] flex flex-col justify-between overflow-hidden bg-[#031F16]">
+          {/* High-Resolution Zoomed-Out Supreme Court Architectural Banner */}
           <img
-            src="/src/assets/images/hero_jurisconnect_banner_1795163587761.jpg"
-            alt="JurisConnect National Legal Aid & Judicial Coordination Center"
+            src="/assets/hero_jurisconnect_banner.jpg"
+            alt="Supreme Court of Bangladesh - JurisConnect National Legal Aid & Justice Infrastructure"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-center"
+            className="absolute inset-0 w-full h-full object-cover object-[center_42%]"
           />
-          {/* Measured Mint-Emerald Contrast Scrims */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#031D14]/95 via-[#062C20]/84 to-[#094734]/48" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#031D14] via-transparent to-[#031D14]/35" />
+          
+          {/* Balanced Left-Anchored Scrim: Keeps building, flag, and reflection pond crystal clear */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#021811]/82 via-[#032419]/38 to-transparent sm:from-[#021811]/78 sm:via-[#032419]/28 sm:to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#021811]/85 via-transparent to-[#021811]/20 pointer-events-none" />
 
           {/* Hero Main Copy Overlaid Directly on Banner */}
           <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-8 flex-1 flex items-center">
@@ -235,9 +237,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
               initial={lowBandwidth ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-3xl space-y-5 sm:space-y-6"
+              className="max-w-2xl space-y-5 sm:space-y-6"
             >
-              <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#A7F3D0]">
+              <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#A7F3D0] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
                 <BangladeshJusticeSeal size={28} className="shrink-0" />
                 <span>
                   {t(
@@ -248,11 +250,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 </span>
               </div>
 
-              <h1 className="font-sans text-3xl sm:text-5xl lg:text-[4rem] font-semibold tracking-tight text-white leading-[1.08] text-balance">
+              <h1 className="font-sans text-3xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight text-white leading-[1.08] text-balance drop-shadow-[0_3px_12px_rgba(0,0,0,0.75)]">
                 {t(lang, 'Bridging People to Justice.', 'ন্যায়বিচারের সাথে মানুষের সেতুবন্ধন।')}
               </h1>
 
-              <p className="text-sm sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl">
+              <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed max-w-xl font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
                 {t(
                   lang,
                   'JurisConnect transforms unstructured Bangla and English citizen complaints and uploaded evidence into structured, Bangladesh-law-grounded case intelligence—connecting citizens, DLAO officers, panel advocates, and mediators in real time.',
@@ -260,22 +262,30 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 )}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => onOpenApply('web')}
-                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-lg bg-[#34D399] text-[#022C22] text-sm font-semibold hover:bg-[#6EE7B7] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shadow-lg shadow-emerald-950/40"
+                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-lg bg-[#34D399] text-[#022C22] text-sm font-semibold hover:bg-[#6EE7B7] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shadow-lg shadow-emerald-950/50"
                 >
                   {t(lang, 'Apply for Legal Aid', 'আইনি সহায়তার আবেদন করুন')}
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
+                  onClick={() => onOpenUssdModal('helpline')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-emerald-400/50 bg-[#063826]/85 hover:bg-[#084832] text-sm font-semibold text-white transition-colors duration-150 whitespace-nowrap shadow-md shadow-emerald-950/40"
+                >
+                  <PhoneCall className="w-4 h-4 text-[#34D399]" />
+                  {t(lang, 'Voice-Guided 16699 IVR Phone', '১৬৬৯৯ ভয়েস-গাইডেড আইভিআর')}
+                </button>
+                <button
+                  type="button"
                   onClick={() => onOpenUssdModal('ussd')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-emerald-200/30 bg-white/10 backdrop-blur-xs text-sm font-medium text-white hover:bg-white/20 transition-colors duration-150 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-emerald-200/30 bg-white/10 hover:bg-white/20 text-sm font-medium text-[#D1FAE5] transition-colors duration-150 whitespace-nowrap backdrop-blur-xs"
                 >
                   <Hash className="w-4 h-4 text-[#6EE7B7]" />
-                  {t(lang, 'Test *16699# Feature Phone', '*১৬৬৯৯# বাটন ফোন টেস্ট')}
+                  {t(lang, '*16699# USSD', '*১৬৬৯৯# ইউএসএসডি')}
                 </button>
                 <button
                   type="button"
@@ -485,13 +495,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
                   04. HELPLINE 16699 · 05. USSD *16699#
                 </div>
                 <h3 className="font-sans text-lg sm:text-xl font-semibold text-white">
-                  {t(lang, 'Offline Button-Phone & Voice Access', 'বাটন ফোন ইউএসএসডি ও ভয়েস হেল্পলাইন')}
+                  {t(lang, 'Offline Button-Phone Voice IVR & USSD', 'বাটন ফোন ভয়েস আইভিআর ও ইউএসএসডি')}
                 </h3>
                 <p className="text-xs text-emerald-100/75">
                   {t(
                     lang,
-                    'Watch live 9:16 dialing flow or click the phone to test keys manually',
-                    '৯:১৬ বাটন ফোনের অ্যানিমেশন দেখুন বা ম্যানুয়ালি টেস্ট করতে ফোনে ক্লিক করুন'
+                    'Interactive 16699 Voice-Guided IVR & *16699# Button Phone System with Web Speech',
+                    'ইন্টারেক্টিভ ১৬৬৯৯ ভয়েস-গাইডেড আইভিআর ও *১৬৬৯৯# বাটন ফোন সেবা (ওয়েব স্পিচ সহ)'
                   )}
                 </p>
               </div>

@@ -275,22 +275,30 @@ export const FeaturePhoneShowcase: React.FC<FeaturePhoneShowcaseProps> = ({
       </div>
 
       {/* Compact Control Strip Below Phone */}
-      <div className="flex items-center gap-2 text-xs">
+      <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
         <button
           type="button"
-          onClick={() => setPaused((p) => !p)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-800 bg-[#06231A] text-slate-200 hover:border-[#34D399] transition-colors"
+          onClick={() => onOpenInteractiveModal('helpline')}
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#34D399] text-[#022C22] font-semibold hover:bg-[#6EE7B7] transition-all shadow-md shadow-emerald-950/40 active:scale-95"
         >
-          {paused ? <Play className="w-3.5 h-3.5 text-[#6EE7B7]" /> : <Pause className="w-3.5 h-3.5 text-[#6EE7B7]" />}
-          <span>{paused ? t(lang, 'Resume Preview', 'চালু করুন') : t(lang, 'Pause Preview', 'বিরতি')}</span>
+          <PhoneCall className="w-3.5 h-3.5" />
+          <span>{t(lang, '16699 Voice IVR Demo', '১৬৬৯৯ ভয়েস আইভিআর ডেমো')}</span>
         </button>
         <button
           type="button"
           onClick={() => onOpenInteractiveModal('ussd')}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#059669] text-white font-medium hover:bg-[#047857] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-700 bg-[#06231A] text-slate-200 hover:border-[#34D399] transition-colors active:scale-95"
         >
-          <MousePointerClick className="w-3.5 h-3.5" />
-          <span>{t(lang, 'Try Live Keypad', 'লাইভ কীপ্যাড টেস্ট')}</span>
+          <MousePointerClick className="w-3.5 h-3.5 text-[#6EE7B7]" />
+          <span>{t(lang, 'Live Keypad', 'লাইভ কীপ্যাড')}</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-emerald-800 bg-[#06231A] text-slate-300 hover:text-white transition-colors"
+          title={paused ? 'Resume' : 'Pause'}
+        >
+          {paused ? <Play className="w-3.5 h-3.5 text-[#6EE7B7]" /> : <Pause className="w-3.5 h-3.5 text-[#6EE7B7]" />}
         </button>
       </div>
     </div>
