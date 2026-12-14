@@ -255,12 +255,12 @@ const AuthFormCard: React.FC<AuthCardProps> = ({
   };
 
   return (
-    <div className="relative w-full rounded-2xl bg-white dark:bg-[#0D1B16] border border-emerald-200/80 dark:border-emerald-900/70 shadow-xl overflow-hidden">
+    <div className="relative w-full rounded-2xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/70 shadow-xl overflow-hidden">
       {/* Top Mint Accent Strip */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#047857] via-[#10B981] to-[#34D399]" />
 
       {/* Card Header */}
-      <div className="px-6 pt-5 pb-4 border-b border-emerald-100 dark:border-emerald-900/60 flex items-start justify-between gap-3">
+      <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3.5 sm:pb-4 border-b border-emerald-100 dark:border-emerald-900/60 flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <JurisConnectCrest size={36} className="shrink-0" />
           <div>
@@ -301,7 +301,7 @@ const AuthFormCard: React.FC<AuthCardProps> = ({
       </div>
 
       {/* Form Body */}
-      <form onSubmit={handleSubmit} className="p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
         {errorMsg && (
           <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/70 text-xs text-red-700 dark:text-red-300 flex items-start gap-2 leading-relaxed">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -592,27 +592,27 @@ export const AuthPageView: React.FC<AuthPageViewProps> = ({
   }, [mode]);
 
   return (
-    <div className="min-h-screen bg-[#F6FAF8] dark:bg-[#07120E] text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#F7FCFA] dark:bg-[#06130F] text-slate-900 dark:text-slate-100 flex flex-col overflow-x-hidden">
       {/* Auth Page Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#07120E]/95 backdrop-blur-md border-b border-emerald-200/70 dark:border-emerald-900/60">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[64px] flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-b border-emerald-200/80 dark:border-emerald-900/60">
+        <div className="max-w-[1280px] mx-auto px-3.5 sm:px-6 h-[58px] sm:h-[64px] flex items-center justify-between gap-2 sm:gap-4">
           <button
             type="button"
             onClick={onBackHome}
-            className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
+            className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group"
           >
-            <JurisConnectCrest size={30} />
-            <span className="font-sans text-lg font-bold tracking-tight text-[#064E3B] dark:text-[#A7F3D0]">
+            <JurisConnectCrest size={28} className="sm:w-[30px] sm:h-[30px]" />
+            <span className="font-sans text-base sm:text-lg font-bold tracking-tight text-[#064E3B] dark:text-[#A7F3D0]">
               JurisConnect
             </span>
           </button>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onToggleLang}
               aria-label={lang === 'en' ? 'Switch to Bengali' : 'Switch to English'}
-              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0D1B16] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0B1F19] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors"
             >
               <Languages className="w-4 h-4" />
             </button>
@@ -620,24 +620,25 @@ export const AuthPageView: React.FC<AuthPageViewProps> = ({
               type="button"
               onClick={onToggleDark}
               aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0D1B16] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors"
+              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0B1F19] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors"
             >
               {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               type="button"
               onClick={onBackHome}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0D1B16] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0B1F19] text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              {t(lang, 'Back to Home', 'মূল পাতায় ফিরুন')}
+              <span className="hidden xs:inline sm:inline">{t(lang, 'Back to Home', 'মূল পাতায় ফিরুন')}</span>
+              <span className="sm:hidden">{t(lang, 'Home', 'হোম')}</span>
             </button>
           </div>
         </div>
       </header>
 
       {/* Main Split Institutional Layout */}
-      <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 flex items-center">
+      <main className="flex-1 max-w-[1160px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-12 flex items-center">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Institutional Context Column */}
           <div className="lg:col-span-5 space-y-6">
@@ -672,7 +673,7 @@ export const AuthPageView: React.FC<AuthPageViewProps> = ({
               )}
             </p>
 
-            <div className="rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 p-4 space-y-2.5 text-xs">
+            <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 p-4 space-y-2.5 text-xs shadow-xs">
               <div className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <Scale className="w-4 h-4 text-[#059669] dark:text-[#6EE7B7]" />
                 <span>{t(lang, 'Supported Role Workspaces', 'রোল-ভিত্তিক ওয়ার্কস্পেসসমূহ')}</span>

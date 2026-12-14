@@ -19,6 +19,10 @@ import {
   X,
   FileSearch,
   Hash,
+  Home,
+  FilePlus2,
+  LogIn,
+  LayoutDashboard,
 } from 'lucide-react';
 import { CATEGORY_LABELS, CHANNEL_LABELS, STATUS_LABELS, t } from '../i18n';
 import type { CasePublicStatus, CaseStatus, IntakeChannel, LanguageCode, UserPublic } from '../types';
@@ -100,17 +104,17 @@ export const LandingView: React.FC<LandingViewProps> = ({
   const activeStep = trackedCase ? getStageStepIndex(trackedCase.status) : -1;
 
   return (
-    <div className="min-h-screen bg-[#F6FAF8] dark:bg-[#07120E] text-slate-900 dark:text-slate-100">
+    <div className="min-h-screen bg-[#F7FCFA] dark:bg-[#06130F] text-slate-900 dark:text-slate-100 overflow-x-hidden">
       {/* Top Navigation Bar: Logo + Wordmark | 4 Single-Line Links | Icon-Only Lang & Theme + Primary CTA */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#07120E]/95 backdrop-blur-md border-b border-emerald-200/70 dark:border-emerald-900/60">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[64px] sm:h-[68px] flex items-center justify-between gap-4 sm:gap-8">
+      <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-b border-emerald-200/80 dark:border-emerald-900/60">
+        <div className="max-w-[1280px] mx-auto px-3.5 sm:px-6 h-[58px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-8">
           {/* Brand Crest + Wordmark */}
           <a
             href="#top"
-            className="inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap group"
+            className="inline-flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap group"
           >
-            <JurisConnectCrest size={32} />
-            <span className="font-sans text-lg sm:text-xl font-bold tracking-tight text-[#064E3B] dark:text-[#A7F3D0]">
+            <JurisConnectCrest size={30} className="sm:w-8 sm:h-8" />
+            <span className="font-sans text-base sm:text-xl font-bold tracking-tight text-[#064E3B] dark:text-[#A7F3D0]">
               JurisConnect
             </span>
           </a>
@@ -144,13 +148,13 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </nav>
 
           {/* Right Controls: Icon-Only Language Toggle + Icon-Only Theme Toggle + Primary CTA */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onToggleLang}
               aria-label={lang === 'en' ? 'Switch to Bengali' : 'Switch to English'}
               title={lang === 'en' ? 'বাংলা' : 'English'}
-              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0D1B16] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors shrink-0"
+              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0B1F19] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors shrink-0"
             >
               <Languages className="w-4 h-4" />
             </button>
@@ -160,7 +164,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               onClick={onToggleDark}
               aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
               title={dark ? 'Light Mode' : 'Dark Mode'}
-              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0D1B16] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors shrink-0"
+              className="w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0B1F19] text-slate-700 dark:text-slate-200 hover:border-[#10B981] hover:text-[#059669] dark:hover:text-[#6EE7B7] flex items-center justify-center transition-colors shrink-0"
             >
               {dark ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -169,7 +173,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <button
                 type="button"
                 onClick={() => onEnterWorkspace()}
-                className="px-3.5 sm:px-4 py-2 rounded-lg bg-[#059669] text-white text-xs sm:text-sm font-medium hover:bg-[#047857] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2 rounded-lg bg-[#059669] text-white text-xs sm:text-sm font-medium hover:bg-[#047857] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0"
               >
                 {t(lang, 'Workspace', 'পোর্টাল')}
               </button>
@@ -177,7 +181,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSignIn({ mode: 'signin' })}
-                className="px-3.5 sm:px-4 py-2 rounded-lg bg-[#059669] text-white text-xs sm:text-sm font-medium hover:bg-[#047857] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0"
+                className="px-3 sm:px-4 py-2 rounded-lg bg-[#059669] text-white text-xs sm:text-sm font-medium hover:bg-[#047857] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0"
               >
                 {t(lang, 'Sign In', 'সাইন ইন')}
               </button>
@@ -187,7 +191,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="lg:hidden w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 flex items-center justify-center text-slate-700 dark:text-slate-200"
+              className="lg:hidden w-9 h-9 rounded-lg border border-emerald-200/80 dark:border-emerald-900/70 bg-white dark:bg-[#0B1F19] flex items-center justify-center text-slate-700 dark:text-slate-200"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -196,7 +200,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
         {/* Compact Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-emerald-200/70 dark:border-emerald-900/60 bg-white dark:bg-[#07120E] px-4 py-3 space-y-1 text-sm">
+          <div className="lg:hidden border-t border-emerald-200/80 dark:border-emerald-900/60 bg-white dark:bg-[#06130F] px-4 py-3 space-y-1 text-sm">
             {[
               { href: '#channels', label: t(lang, 'Channels & *16699#', 'সেবার মাধ্যম ও *১৬৬৯৯#') },
               { href: '#track', label: t(lang, 'Track Case', 'মামলা ট্র্যাক') },
@@ -207,7 +211,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60"
+                className="block px-3 py-2.5 rounded-lg font-medium text-slate-700 dark:text-slate-200 hover:bg-emerald-50 dark:hover:bg-emerald-950/60"
               >
                 {item.label}
               </a>
@@ -217,30 +221,29 @@ export const LandingView: React.FC<LandingViewProps> = ({
       </header>
 
       <main id="top">
-        {/* Full-Screen Editorial Hero Banner with Overlaid Typography */}
-        <section className="relative w-full min-h-[calc(100vh-68px)] flex flex-col justify-between overflow-hidden bg-[#031F16]">
-          {/* High-Resolution Zoomed-Out Supreme Court Architectural Banner */}
+        {/* Crisp Full-Width Editorial Hero Banner with Zero-Blur Zoomed-Out Supreme Court Photo */}
+        <section className="relative w-full min-h-[480px] sm:min-h-[540px] lg:min-h-[620px] xl:min-h-[670px] flex flex-col justify-between overflow-hidden bg-[#04241A]">
+          {/* Attached Supreme Court of Bangladesh Architectural Banner — Crisp, Zoomed-Out, Zero Blur */}
           <img
-            src="/assets/hero_jurisconnect_banner.jpg"
+            src="/assets/aistudio/image_6c64b600.png"
             alt="Supreme Court of Bangladesh - JurisConnect National Legal Aid & Justice Infrastructure"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover object-[center_42%]"
+            className="absolute inset-0 w-full h-full object-cover object-[center_45%] sm:object-[center_44%] blur-0"
           />
-          
-          {/* Balanced Left-Anchored Scrim: Keeps building, flag, and reflection pond crystal clear */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#021811]/82 via-[#032419]/38 to-transparent sm:from-[#021811]/78 sm:via-[#032419]/28 sm:to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#021811]/85 via-transparent to-[#021811]/20 pointer-events-none" />
 
-          {/* Hero Main Copy Overlaid Directly on Banner */}
-          <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-8 flex-1 flex items-center">
+          {/* Directional Left-Anchored Contrast Scrim: keeps building, flag, dome & lotus pond crystal clear */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#04241A]/88 via-[#063224]/48 to-[#063224]/10 sm:from-[#04241A]/85 sm:via-[#063224]/38 sm:to-transparent lg:from-[#04241A]/82 lg:via-[#063224]/28 lg:to-transparent pointer-events-none" />
+          <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#04241A]/75 via-[#04241A]/25 to-transparent pointer-events-none" />
+
+          {/* Hero Main Copy Overlaid Directly on Left Scrim */}
+          <div className="relative z-10 max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-14 pb-7 sm:pb-10 flex-1 flex items-center">
             <motion.div
               initial={lowBandwidth ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-2xl space-y-5 sm:space-y-6"
+              className="max-w-xl lg:max-w-2xl space-y-4 sm:space-y-5"
             >
-              <div className="flex items-center gap-3 text-xs sm:text-sm font-medium text-[#A7F3D0] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
-                <BangladeshJusticeSeal size={28} className="shrink-0" />
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-[#A7F3D0] drop-shadow-[0_1px_4px_rgba(0,0,0,0.85)]">
+                <BangladeshJusticeSeal size={26} className="shrink-0 sm:w-7 sm:h-7" />
                 <span>
                   {t(
                     lang,
@@ -250,11 +253,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 </span>
               </div>
 
-              <h1 className="font-sans text-3xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight text-white leading-[1.08] text-balance drop-shadow-[0_3px_12px_rgba(0,0,0,0.75)]">
+              <h1 className="font-sans text-[1.85rem] sm:text-5xl lg:text-[3.75rem] font-bold tracking-tight text-white leading-[1.1] text-balance drop-shadow-[0_3px_12px_rgba(0,0,0,0.7)]">
                 {t(lang, 'Bridging People to Justice.', 'ন্যায়বিচারের সাথে মানুষের সেতুবন্ধন।')}
               </h1>
 
-              <p className="text-base sm:text-lg text-emerald-50/95 leading-relaxed max-w-xl font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              <p className="text-sm sm:text-lg text-emerald-50/95 leading-relaxed max-w-xl font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
                 {t(
                   lang,
                   'JurisConnect transforms unstructured Bangla and English citizen complaints and uploaded evidence into structured, Bangladesh-law-grounded case intelligence—connecting citizens, DLAO officers, panel advocates, and mediators in real time.',
@@ -262,11 +265,11 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 )}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenApply('web')}
-                  className="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-lg bg-[#34D399] text-[#022C22] text-sm font-semibold hover:bg-[#6EE7B7] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shadow-lg shadow-emerald-950/50"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#34D399] text-[#022C22] text-xs sm:text-sm font-semibold hover:bg-[#6EE7B7] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shadow-lg shadow-emerald-950/40"
                 >
                   {t(lang, 'Apply for Legal Aid', 'আইনি সহায়তার আবেদন করুন')}
                   <ArrowRight className="w-4 h-4" />
@@ -274,30 +277,32 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenUssdModal('helpline')}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-emerald-400/50 bg-[#063826]/85 hover:bg-[#084832] text-sm font-semibold text-white transition-colors duration-150 whitespace-nowrap shadow-md shadow-emerald-950/40"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg border border-emerald-300/60 bg-[#064E3B]/85 hover:bg-[#047857] text-xs sm:text-sm font-semibold text-white transition-colors duration-150 whitespace-nowrap shadow-md shadow-emerald-950/35"
                 >
                   <PhoneCall className="w-4 h-4 text-[#34D399]" />
                   {t(lang, 'Voice-Guided 16699 IVR Phone', '১৬৬৯৯ ভয়েস-গাইডেড আইভিআর')}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => onOpenUssdModal('ussd')}
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-emerald-200/30 bg-white/10 hover:bg-white/20 text-sm font-medium text-[#D1FAE5] transition-colors duration-150 whitespace-nowrap backdrop-blur-xs"
-                >
-                  <Hash className="w-4 h-4 text-[#6EE7B7]" />
-                  {t(lang, '*16699# USSD', '*১৬৬৯৯# ইউএসএসডি')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => (user ? onEnterWorkspace('rag') : onSignIn())}
-                  className="inline-flex items-center gap-2 px-4 py-3 rounded-lg border border-emerald-200/20 text-sm font-medium text-[#D1FAE5] hover:bg-white/10 transition-colors duration-150 whitespace-nowrap"
-                >
-                  <BookOpen className="w-4 h-4 text-[#6EE7B7]" />
-                  {t(lang, 'Bangladesh Legal RAG', 'বাংলাদেশ আইন RAG')}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenUssdModal('ussd')}
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-emerald-200/40 bg-emerald-950/55 hover:bg-emerald-900/70 text-xs sm:text-sm font-medium text-[#D1FAE5] transition-colors duration-150 whitespace-nowrap backdrop-blur-xs"
+                  >
+                    <Hash className="w-3.5 h-3.5 text-[#6EE7B7]" />
+                    {t(lang, '*16699# USSD', '*১৬৬৯৯# ইউএসএসডি')}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => (user ? onEnterWorkspace('rag') : onSignIn())}
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-emerald-200/35 bg-emerald-950/45 hover:bg-emerald-900/70 text-xs sm:text-sm font-medium text-[#D1FAE5] transition-colors duration-150 whitespace-nowrap backdrop-blur-xs"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-[#6EE7B7]" />
+                    {t(lang, 'Legal RAG', 'বাংলাদেশ আইন RAG')}
+                  </button>
+                </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-emerald-100/80">
+              <div className="pt-1 hidden sm:flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-emerald-100/85 drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
                 <span>{t(lang, 'Bangla-First AI NLP', 'বাংলা-প্রথম এআই')}</span>
                 <span aria-hidden="true">·</span>
                 <span>{t(lang, 'Document OCR Extraction', 'ডকুমেন্ট ওসিআর')}</span>
@@ -310,29 +315,29 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
 
           {/* Bottom Full-Width Architectural KPI Anchor Inside Hero */}
-          <div className="relative z-10 border-t border-emerald-200/15 bg-[#031A12]/85 backdrop-blur-md">
+          <div className="relative z-10 border-t border-emerald-200/20 bg-[#04241A]/82 backdrop-blur-sm">
             <div className="max-w-[1280px] mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-emerald-200/15">
-              <div className="py-4 sm:py-5 pr-4">
-                <div className="font-mono-tabular text-xl sm:text-2xl font-semibold text-white">64</div>
-                <div className="text-xs font-medium text-[#A7F3D0] mt-0.5">
+              <div className="py-3 sm:py-4 pr-3 sm:pr-4">
+                <div className="font-mono-tabular text-lg sm:text-2xl font-semibold text-white">64</div>
+                <div className="text-[11px] sm:text-xs font-medium text-[#A7F3D0] mt-0.5">
                   {t(lang, 'District Legal Aid Offices', 'জেলা লিগ্যাল এইড অফিস')}
                 </div>
               </div>
-              <div className="py-4 sm:py-5 sm:px-5">
-                <div className="font-mono-tabular text-xl sm:text-2xl font-semibold text-amber-300">16699</div>
-                <div className="text-xs font-medium text-[#A7F3D0] mt-0.5">
+              <div className="py-3 sm:py-4 pl-3 sm:px-5">
+                <div className="font-mono-tabular text-lg sm:text-2xl font-semibold text-amber-300">16699</div>
+                <div className="text-[11px] sm:text-xs font-medium text-[#A7F3D0] mt-0.5">
                   {t(lang, '24/7 Toll-Free Voice Helpline', '২৪/৭ টোল-ফ্রি হেল্পলাইন')}
                 </div>
               </div>
-              <div className="py-4 sm:py-5 sm:px-5">
-                <div className="font-mono-tabular text-xl sm:text-2xl font-semibold text-white">*16699#</div>
-                <div className="text-xs font-medium text-[#A7F3D0] mt-0.5">
+              <div className="py-3 sm:py-4 pr-3 sm:px-5">
+                <div className="font-mono-tabular text-lg sm:text-2xl font-semibold text-white">*16699#</div>
+                <div className="text-[11px] sm:text-xs font-medium text-[#A7F3D0] mt-0.5">
                   {t(lang, 'Offline Feature-Phone USSD', 'অফলাইন ইউএসএসডি সেবা')}
                 </div>
               </div>
-              <div className="py-4 sm:py-5 sm:pl-5">
-                <div className="font-mono-tabular text-xl sm:text-2xl font-semibold text-[#6EE7B7]">1 ID</div>
-                <div className="text-xs font-medium text-[#A7F3D0] mt-0.5">
+              <div className="py-3 sm:py-4 pl-3 sm:pl-5">
+                <div className="font-mono-tabular text-lg sm:text-2xl font-semibold text-[#6EE7B7]">1 ID</div>
+                <div className="text-[11px] sm:text-xs font-medium text-[#A7F3D0] mt-0.5">
                   {t(lang, 'Unified Real-Time Case Sync', 'এক নাগরিক · একটি কেস আইডি')}
                 </div>
               </div>
@@ -341,7 +346,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </section>
 
         {/* Official Institutional Coordination & Alignment Bar */}
-        <section className="bg-white dark:bg-[#0D1B16] border-b border-emerald-200/70 dark:border-emerald-900/60">
+        <section className="bg-white dark:bg-[#0B1F19] border-b border-emerald-200/80 dark:border-emerald-900/60">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="flex items-center gap-3">
               <BangladeshJusticeSeal size={38} className="shrink-0" />
@@ -394,9 +399,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </section>
 
         {/* 01. Bangla-First AI Intake & 9:16 Animated Button Phone Showcase */}
-        <section id="channels" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16">
-          <div className="max-w-2xl mb-8 sm:mb-10">
-            <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
+        <section id="channels" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 sm:py-16">
+          <div className="max-w-2xl mb-6 sm:mb-10">
+            <h2 className="font-sans text-xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
               {t(
                 lang,
                 '01. Bangla-First AI Intake & Offline Feature-Phone Access',
@@ -412,9 +417,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
             {/* Left 7 Cols: Bangla-First AI + Document OCR + Web/UDC/DLAO Channels */}
-            <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 flex flex-col justify-between gap-7">
+            <div className="lg:col-span-7 p-5 sm:p-8 rounded-2xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 flex flex-col justify-between gap-6 sm:gap-7 shadow-xs">
               <div className="space-y-5">
                 <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#059669] dark:text-[#6EE7B7]">
                   <Globe className="w-4 h-4" />
@@ -516,10 +521,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </section>
 
         {/* 02. Live Public Case Tracker with Visual Stage Stepper */}
-        <section id="track" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-emerald-200/70 dark:border-emerald-900/60">
-          <div className="p-6 sm:p-10 rounded-2xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <section id="track" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-emerald-200/80 dark:border-emerald-900/60">
+          <div className="p-5 sm:p-10 rounded-2xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start shadow-xs">
             <div className="lg:col-span-5 space-y-3">
-              <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
+              <h2 className="font-sans text-xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
                 {t(lang, '02. Live Unified Case Tracker', '০২. লাইভ কেস স্ট্যাটাস ট্র্যাকার')}
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -634,10 +639,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </section>
 
         {/* 03. Role-Based Workspaces & Mediation Showcase */}
-        <section id="workspaces" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-emerald-200/70 dark:border-emerald-900/60">
+        <section id="workspaces" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-emerald-200/80 dark:border-emerald-900/60">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
-              <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
+            <div className="lg:col-span-6 space-y-5 sm:space-y-6 flex flex-col justify-center">
+              <h2 className="font-sans text-xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
                 {t(
                   lang,
                   '03. Six real-time role workspaces on one unified database',
@@ -683,7 +688,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                         });
                       }
                     }}
-                    className="p-4 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 text-left hover:border-[#10B981] hover:-translate-y-0.5 transition-all duration-150 group"
+                    className="p-4 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 text-left hover:border-[#10B981] hover:-translate-y-0.5 transition-all duration-150 group shadow-xs"
                   >
                     <div className="flex items-center justify-between text-xs font-mono-tabular text-slate-400 mb-1">
                       <span>{ws.num}</span>
@@ -698,8 +703,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="rounded-2xl overflow-hidden border border-emerald-200/70 dark:border-emerald-900/60 bg-white dark:bg-[#0D1B16] flex flex-col">
+            <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+              <div className="rounded-2xl overflow-hidden border border-emerald-200/80 dark:border-emerald-900/60 bg-white dark:bg-[#0B1F19] flex flex-col shadow-xs">
                 <div className="aspect-[4/3] overflow-hidden bg-emerald-100/50 dark:bg-emerald-950/60">
                   <img
                     src="/src/assets/images/mediation_chambers_1795155275512.jpg"
@@ -725,7 +730,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 </div>
               </div>
 
-              <div className="rounded-2xl overflow-hidden border border-emerald-200/70 dark:border-emerald-900/60 bg-white dark:bg-[#0D1B16] flex flex-col">
+              <div className="rounded-2xl overflow-hidden border border-emerald-200/80 dark:border-emerald-900/60 bg-white dark:bg-[#0B1F19] flex flex-col shadow-xs">
                 <div className="aspect-[4/3] overflow-hidden bg-emerald-100/50 dark:bg-emerald-950/60">
                   <img
                     src="/src/assets/images/lawyer_counsel_portrait_1795155274406.jpg"
@@ -755,10 +760,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </section>
 
         {/* 04. AI Case Intelligence, Bangladesh Legal RAG & Governance */}
-        <section id="rights" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 sm:py-16 border-t border-emerald-200/70 dark:border-emerald-900/60 space-y-6">
+        <section id="rights" className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-emerald-200/80 dark:border-emerald-900/60 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
+              <h2 className="font-sans text-xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white text-balance">
                 {t(
                   lang,
                   '04. Explainable AI & Human-Supervised Legal Intelligence',
@@ -783,7 +788,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             </button>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-emerald-100 dark:divide-emerald-900/60">
+          <div className="rounded-2xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-emerald-100 dark:divide-emerald-900/60 shadow-xs">
             <div className="p-6 sm:p-7 space-y-2.5">
               <div className="flex items-center gap-2 text-[#059669] dark:text-[#6EE7B7] font-semibold text-sm">
                 <Sparkles className="w-4 h-4" />
@@ -832,9 +837,9 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <InstitutionalSupportSection lang={lang} lowBandwidth={lowBandwidth} />
       </main>
 
-      {/* Rich Institutional Footer */}
-      <footer className="bg-[#031F16] text-slate-300 border-t border-emerald-900/70">
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
+      {/* Rich Institutional Footer (Extra bottom padding on mobile for sticky bottom nav clearance) */}
+      <footer className="bg-[#04241A] text-slate-300 border-t border-emerald-900/70 pb-[72px] md:pb-0">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
           {/* Brand & Official Coordination */}
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
@@ -846,7 +851,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 </div>
               </div>
             </div>
-            <p className="text-xs text-emerald-100/70 leading-relaxed max-w-md">
+            <p className="text-xs text-emerald-100/75 leading-relaxed max-w-md">
               {t(
                 lang,
                 'An AI-powered Legal Aid Intelligence & Case Management Platform connecting citizens across all 64 districts of Bangladesh with District Legal Aid Offices (DLAO), panel advocates, and ADR mediators under human supervision.',
@@ -856,7 +861,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <div className="flex items-center gap-3 pt-1">
               <DlaoSeal size={30} />
               <UdcAccessSeal size={30} />
-              <span className="text-[11px] text-emerald-100/70">
+              <span className="text-[11px] text-emerald-100/75">
                 {t(lang, 'Aligned with Legal Aid Services Act, 2000 (Act No. VI)', 'আইনগত সহায়তা প্রদান আইন, ২০০০-এর সাথে সামঞ্জস্যপূর্ণ')}
               </span>
             </div>
@@ -867,7 +872,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
               {t(lang, 'Platform', 'প্ল্যাটফর্ম')}
             </div>
-            <ul className="space-y-2 text-emerald-100/70">
+            <ul className="space-y-2 text-emerald-100/75">
               <li>
                 <a href="#channels" className="hover:text-white transition-colors">
                   {t(lang, 'Intake Channels', 'আবেদন মাধ্যম')}
@@ -896,7 +901,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
               {t(lang, 'Citizen Services', 'নাগরিক সেবা')}
             </div>
-            <ul className="space-y-2 text-emerald-100/70">
+            <ul className="space-y-2 text-emerald-100/75">
               <li>
                 <button type="button" onClick={() => onOpenApply('web')} className="hover:text-white transition-colors">
                   {t(lang, 'Apply Online for Legal Aid', 'অনলাইন আইনি আবেদন')}
@@ -938,7 +943,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
                 <Scale className="w-3.5 h-3.5 shrink-0" />
                 <span>*16699# USSD</span>
               </div>
-              <div className="text-emerald-100/70 font-sans text-[11px]">
+              <div className="text-emerald-100/75 font-sans text-[11px]">
                 {t(lang, '64 District Legal Aid Committees', '৬৪টি জেলা লিগ্যাল এইড কমিটি')}
               </div>
             </div>
@@ -946,8 +951,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
         </div>
 
         <div className="border-t border-emerald-900/60 py-5 px-4 sm:px-6">
-          <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-emerald-100/65">
-            <div>
+          <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-emerald-100/70">
+            <div className="text-center sm:text-left">
               © {new Date().getFullYear()} JurisConnect ·{' '}
               {t(
                 lang,
@@ -966,6 +971,59 @@ export const LandingView: React.FC<LandingViewProps> = ({
           </div>
         </div>
       </footer>
+
+      {/* Dedicated Sticky Mobile Bottom Navigation Bar */}
+      <nav
+        aria-label={t(lang, 'Mobile quick navigation', 'মোবাইল দ্রুত নেভিগেশন')}
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#06130F]/95 backdrop-blur-md border-t border-emerald-200/85 dark:border-emerald-900/70 px-1.5 py-1.5 shadow-[0_-4px_20px_rgba(4,36,26,0.08)]"
+      >
+        <div className="grid grid-cols-5 gap-1">
+          <a
+            href="#top"
+            className="min-h-[46px] rounded-lg flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-[#047857] dark:text-[#6EE7B7] hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors"
+          >
+            <Home className="w-4 h-4 shrink-0" />
+            <span className="truncate max-w-full px-0.5">{t(lang, 'Home', 'হোম')}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => onOpenApply('web')}
+            className="min-h-[46px] rounded-lg flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold bg-emerald-50/90 dark:bg-emerald-950/70 text-[#059669] dark:text-[#34D399] hover:bg-emerald-100 dark:hover:bg-emerald-900/70 transition-colors"
+          >
+            <FilePlus2 className="w-4 h-4 shrink-0" />
+            <span className="truncate max-w-full px-0.5">{t(lang, 'Apply', 'আবেদন')}</span>
+          </button>
+
+          <a
+            href="#track"
+            className="min-h-[46px] rounded-lg flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors"
+          >
+            <Search className="w-4 h-4 shrink-0" />
+            <span className="truncate max-w-full px-0.5">{t(lang, 'Track', 'ট্র্যাক')}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => onOpenUssdModal('helpline')}
+            className="min-h-[46px] rounded-lg flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/60 transition-colors"
+          >
+            <PhoneCall className="w-4 h-4 text-[#059669] dark:text-[#6EE7B7] shrink-0" />
+            <span className="truncate max-w-full px-0.5">{t(lang, '16699 IVR', '১৬৬৯৯')}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => (user ? onEnterWorkspace() : onSignIn({ mode: 'signin' }))}
+            className="min-h-[46px] rounded-lg flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-white bg-[#059669] hover:bg-[#047857] transition-colors"
+          >
+            {user ? <LayoutDashboard className="w-4 h-4 shrink-0" /> : <LogIn className="w-4 h-4 shrink-0" />}
+            <span className="truncate max-w-full px-0.5">
+              {user ? t(lang, 'Portal', 'পোর্টাল') : t(lang, 'Sign In', 'সাইন ইন')}
+            </span>
+          </button>
+        </div>
+      </nav>
     </div>
   );
 };

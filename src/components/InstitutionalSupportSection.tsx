@@ -29,7 +29,7 @@ const InstitutionCard: React.FC<{
       tabIndex={duplicate ? -1 : 0}
       aria-hidden={duplicate ? true : undefined}
       aria-label={`${displayName} — ${item.domain} (${t(lang, 'opens in new tab', 'নতুন ট্যাবে খুলবে')})`}
-      className="group shrink-0 w-[236px] sm:w-[258px] lg:w-[272px] p-5 rounded-2xl bg-white dark:bg-[#0D1B16] border border-emerald-200/80 dark:border-emerald-900/60 shadow-xs hover:shadow-md hover:border-[#10B981] dark:hover:border-[#34D399] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
+      className="group shrink-0 w-[224px] sm:w-[258px] lg:w-[272px] p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 shadow-xs hover:shadow-md hover:border-[#10B981] dark:hover:border-[#34D399] hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-3.5 sm:gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10B981]"
     >
       {/* Logo Frame — preserves authentic official proportions and colors */}
       <div className="h-[78px] w-full rounded-xl bg-white border border-emerald-100/90 flex items-center justify-center p-2.5 overflow-hidden">
@@ -185,7 +185,7 @@ export const InstitutionalSupportSection: React.FC<InstitutionalSupportSectionPr
   return (
     <section
       aria-labelledby="institutional-support-heading"
-      className="relative w-full bg-[#EFF7F4] dark:bg-[#091712] border-t border-emerald-200/80 dark:border-emerald-900/60 py-14 sm:py-16 overflow-hidden"
+      className="relative w-full bg-[#EEFAF5] dark:bg-[#081A14] border-t border-emerald-200/80 dark:border-emerald-900/60 py-10 sm:py-16 overflow-hidden"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6">
         <motion.div
@@ -267,11 +267,11 @@ export const InstitutionalSupportSection: React.FC<InstitutionalSupportSectionPr
         {/* Soft horizontal edge masks */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 z-10 bg-gradient-to-r from-[#EFF7F4] dark:from-[#091712] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 z-10 bg-gradient-to-r from-[#EEFAF5] dark:from-[#081A14] to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 z-10 bg-gradient-to-l from-[#EFF7F4] dark:from-[#091712] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 z-10 bg-gradient-to-l from-[#EEFAF5] dark:from-[#081A14] to-transparent"
         />
 
         <div

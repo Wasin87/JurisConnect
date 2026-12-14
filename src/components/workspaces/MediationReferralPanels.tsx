@@ -63,7 +63,7 @@ export const MediationPanel: React.FC<MediationPanelProps> = ({
   return (
     <div className="space-y-4">
       {mediations.length === 0 ? (
-        <div className="p-10 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 text-center space-y-2">
+        <div className="p-10 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 text-center space-y-2">
           <Handshake className="w-8 h-8 mx-auto text-emerald-500/70" />
           <p className="text-sm font-medium text-slate-800 dark:text-slate-200">
             {t(lang, 'No Digital Mediation Sessions Scheduled', 'কোনো ডিজিটাল মধ্যস্থতা সেশন নির্ধারিত নেই')}
@@ -81,7 +81,7 @@ export const MediationPanel: React.FC<MediationPanelProps> = ({
           {mediations.map((med) => (
             <div
               key={med.mediationId}
-              className="p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4"
+              className="p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
@@ -211,7 +211,7 @@ export const ReferralPanel: React.FC<ReferralPanelProps> = ({
   };
 
   return (
-    <div className="rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 overflow-hidden">
+    <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 overflow-hidden">
       <div className="px-5 py-3.5 border-b border-emerald-200/70 dark:border-emerald-900/60 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
         <ArrowRightLeft className="w-4 h-4 text-[#059669]" />
         <span>{t(lang, 'Inter-District Case Referrals (Unified Case ID Preserved)', 'আন্তঃজেলা মামলা স্থানান্তর তালিকা')}</span>

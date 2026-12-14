@@ -148,7 +148,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
   return (
     <div className="space-y-6">
       {/* Sub-navigation */}
-      <div className="flex flex-wrap items-center gap-1 p-1 bg-emerald-100/60 dark:bg-emerald-950/50 rounded-lg w-fit">
+      <div className="flex items-center gap-1 p-1 bg-emerald-100/70 dark:bg-emerald-950/50 rounded-lg overflow-x-auto no-scrollbar max-w-full">
         {[
           { id: 'analytics', label: t(lang, 'District Analytics', 'জেলা পরিসংখ্যান') },
           { id: 'meetings', label: t(lang, 'Committee Meetings', 'কমিটি সভা') },
@@ -160,9 +160,9 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
             key={tab.id}
             type="button"
             onClick={() => setSubTab(tab.id as typeof subTab)}
-            className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               subTab === tab.id
-                ? 'bg-white dark:bg-[#0D1B16] text-[#064E3B] dark:text-white shadow-xs'
+                ? 'bg-white dark:bg-[#0B1F19] text-[#064E3B] dark:text-white shadow-xs'
                 : 'text-slate-600 dark:text-slate-400 hover:text-[#064E3B] dark:hover:text-white'
             }`}
           >
@@ -173,7 +173,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
 
       {subTab === 'analytics' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-5">
+          <div className="lg:col-span-7 p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h3 className="font-sans text-lg font-semibold text-[#064E3B] dark:text-white">
@@ -219,7 +219,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
             )}
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4">
+          <div className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4">
             <h3 className="font-sans text-lg font-semibold text-[#064E3B] dark:text-white">
               {t(lang, 'Status Breakdown', 'অবস্থা অনুযায়ী বিভাজন')}
             </h3>
@@ -244,7 +244,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-3">
             {meetings.map((m) => (
-              <div key={m.meetingId} className="p-5 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-2">
+              <div key={m.meetingId} className="p-5 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-2">
                 <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <span className="font-semibold text-[#059669] dark:text-emerald-400">{m.district} DLAO Committee</span>
                   <span className="font-mono-tabular">{m.meetingDate} · {m.casesReviewedCount} cases</span>
@@ -255,7 +255,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
               </div>
             ))}
             {meetings.length === 0 && (
-              <div className="p-8 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 text-center text-xs text-slate-500">
+              <div className="p-8 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 text-center text-xs text-slate-500">
                 {t(lang, 'No committee meeting minutes recorded yet.', 'এখনও কোনো কমিটি সভার কার্যবিবরণী সংরক্ষিত হয়নি।')}
               </div>
             )}
@@ -264,7 +264,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
           {isOfficerOrAdmin && (
             <form
               onSubmit={handleAddMeeting}
-              className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4 h-fit"
+              className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4 h-fit"
             >
               <div className="flex items-center gap-2 font-semibold text-sm text-[#064E3B] dark:text-white">
                 <FileCheck className="w-4 h-4 text-[#059669]" />
@@ -341,7 +341,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 space-y-3">
             {complaints.map((cmp) => (
-              <div key={cmp.complaintId} className="p-5 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-2.5">
+              <div key={cmp.complaintId} className="p-5 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-2.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-mono-tabular text-slate-500">{cmp.district} {cmp.caseNumber ? `· ${cmp.caseNumber}` : ''}</span>
                   <span className={`font-semibold ${cmp.status === 'resolved' ? 'text-[#046C4E] dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'}`}>
@@ -376,7 +376,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
               </div>
             ))}
             {complaints.length === 0 && (
-              <div className="p-8 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 text-center text-xs text-slate-500">
+              <div className="p-8 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 text-center text-xs text-slate-500">
                 {t(lang, 'No active service complaints or exceptions.', 'কোনো অভিযোগ বা ব্যতিক্রম নথিভুক্ত নেই।')}
               </div>
             )}
@@ -384,7 +384,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
 
           <form
             onSubmit={handleAddComplaint}
-            className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4 h-fit"
+            className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 space-y-4 h-fit"
           >
             <div className="flex items-center gap-2 font-semibold text-sm text-[#064E3B] dark:text-white">
               <MessageSquareWarning className="w-4 h-4 text-amber-600" />
@@ -436,7 +436,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
       )}
 
       {subTab === 'audit' && (
-        <div className="rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 overflow-hidden">
+        <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 overflow-hidden">
           <div className="px-5 py-3.5 border-b border-emerald-200/70 dark:border-emerald-900/60 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Shield className="w-4 h-4 text-[#059669]" />
             <span>{t(lang, 'Immutable Real-Time Activity & Security Audit Trail', 'অপরিবর্তনীয় রিয়েল-টাইম অডিট লগ')}</span>
@@ -478,7 +478,7 @@ export const SupervisoryPanel: React.FC<SupervisoryPanelProps> = ({
       )}
 
       {subTab === 'roles' && isAdmin && (
-        <div className="rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 overflow-hidden">
+        <div className="rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/70 dark:border-emerald-900/60 overflow-hidden">
           <div className="px-5 py-3.5 border-b border-emerald-200/70 dark:border-emerald-900/60 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
             <Users className="w-4 h-4 text-[#059669]" />
             <span>{t(lang, 'User Role Assignment (Admin RBAC)', 'ব্যবহারকারীর ভূমিকা নিয়ন্ত্রণ')}</span>

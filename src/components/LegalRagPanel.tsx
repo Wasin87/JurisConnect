@@ -75,7 +75,7 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
   return (
     <div className="space-y-6">
       {/* Header & Search Console */}
-      <div className="p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-5">
+      <div className="p-4 sm:p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-4 sm:space-y-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-emerald-100 dark:border-emerald-900/60">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono-tabular text-[#059669] dark:text-[#6EE7B7]">
@@ -170,8 +170,8 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
 
       {/* RAG Output */}
       {result && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 p-6 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <div className="lg:col-span-7 p-4 sm:p-6 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-5 shadow-xs">
             {result.insufficientEvidence && (
               <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200">
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -225,7 +225,7 @@ export const LegalRagPanel: React.FC<LegalRagPanelProps> = ({ lang }) => {
             {result.groundedCitations.map((cit) => (
               <div
                 key={cit.sourceId}
-                className="p-5 rounded-xl bg-white dark:bg-[#0D1B16] border border-emerald-200/70 dark:border-emerald-900/60 space-y-2.5"
+                className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#0B1F19] border border-emerald-200/80 dark:border-emerald-900/60 space-y-2.5 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>

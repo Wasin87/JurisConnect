@@ -6,7 +6,7 @@
     --font-sans: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
     --font-display: var(--font-sans);
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    --mint-50: #ECFDF5;
+    --mint-50: #F0FDF9;
     --mint-100: #D1FAE5;
     --mint-200: #A7F3D0;
     --mint-300: #6EE7B7;
@@ -16,25 +16,28 @@
     --mint-700: #047857;
     --mint-800: #065F46;
     --mint-900: #064E3B;
-    --mint-950: #032219;
+    --mint-950: #04241A;
   }
 
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #F6FAF8;
+    background-color: #F7FCFA;
     color: #0F172A;
+    overflow-x: hidden;
     transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html.dark body {
-    background-color: #07120E;
+    background-color: #06130F;
     color: #ECFDF5;
   }
 
